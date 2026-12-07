@@ -25,7 +25,9 @@ MovieMatch is a Flask-based content recommendation application. Users can search
 4. OMDb supplies posters, IMDb IDs, plot details, cast, director, genre, and ratings.
 5. Flask renders the selected movie details and related recommendations using Jinja templates.
 
-The production loading path uses `movie_embeddings.npy` and loads only the movie fields needed by the results page. This avoids parsing the large credits dataset for every request and reduces memory usage on limited hosting plans.
+The homepage uses fixed sample titles and does not load the complete dataset. The recommendation path uses the precomputed embedding cache and loads only the movie fields needed by the results page. This avoids parsing the large credits dataset for every request and reduces memory usage on limited hosting plans.
+
+OMDb requests for multiple related movies are performed concurrently and cached to reduce response time and repeated external API calls.
 
 ## Technology stack
 
@@ -59,7 +61,10 @@ MLA_Mini_Proj/
 ├── movie_embeddings.npy
 ├── movie_recommender.py
 ├── views.py
-└── __init__.py
+├── __init__.py
+├── requirements.txt
+├── Dockerfile
+└── runserver.py
 ```
 
 ## Run locally
